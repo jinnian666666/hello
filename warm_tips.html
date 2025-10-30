@@ -1,0 +1,59 @@
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>温馨提示</title>
+    <!-- 引入PyScript库，让网页支持Python -->
+    <link rel="stylesheet" href="https://pyscript.net/latest/pyscript.css">
+    <script defer src="https://pyscript.net/latest/pyscript.js"></script>
+</head>
+<body>
+    <!-- Python代码区域 -->
+    <py-script>
+import random
+import time
+from pyscript import Element
+
+# 适配网页的提示窗口函数（替换原来的tkinter）
+def show_warm_tip():
+    tips = [
+        '多喝水哦~', '保持微笑呀', '每天都要元气满满',
+        '记得吃水果', '保持好心情', '好好爱自己', '❤❤❤',
+        '梦想成真', '期待下一次见面', '金榜题名',
+        '顺顺利利', '早点休息', '愿所有烦恼都消失',
+        '别熬夜', '天天开心', '天冷了，多穿衣服'
+    ]
+    tip = random.choice(tips)
+    bg_colors = ['lightpink', 'skyblue', 'lightgreen', 'lavender', 'lightyellow']
+    bg = random.choice(bg_colors)
+    
+    # 在网页中创建提示框
+    box = Element('tip-container').element
+    new_tip = document.createElement('div')
+    new_tip.innerText = tip
+    new_tip.style.cssText = f"""
+        position: absolute;
+        padding: 15px 20px;
+        background: {bg};
+        border-radius: 8px;
+        font-family: 微软雅黑;
+        font-size: 16px;
+        z-index: 9999;
+        left: {random.randint(10, 80)}%;
+        top: {random.randint(10, 80)}%;
+    """
+    box.appendChild(new_tip)
+    
+    # 10秒后删除提示框
+    time.sleep(10)
+    new_tip.remove()
+
+# 生成10个提示框（适配手机屏幕，数量减少）
+for i in range(100):
+    show_warm_tip()
+    time.sleep(0.1)
+    </py-script>
+
+<!-- 提示框容器 -->
+<div id="tip-container" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none;"></div>
+</body>
+</html>
